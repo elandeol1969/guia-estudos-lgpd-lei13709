@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LGPD : Guia de Estudos</title>
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        law: {
+                            dark: '#1e293b',
+                            accent: '#334155',
+                        },
+                        correct: '#10b981', 
+                        wrong: '#ef4444',   
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; 
+            max-height: 400px; 
+        }
+        
+        @media (min-width: 1024px) {
+            .chart-container {
+                max-width: 600px;
+                height: 400px;
+            }
+        }
+
+        /* Interactive Elements */
+        .card-interaction {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .card-interaction:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sidebar Link Styling */
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: #475569;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-link:hover {
+            background-color: #f0f9ff;
+            color: #0284c7;
+        }
+        
+        /* Mobile Menu Transitions */
+        #mobile-menu {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .menu-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-10px);
+        }
+        .menu-visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* Flashcard Flip CSS */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flashcard-inner { transition: transform 0.6s; }
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%; height: 100%;
+            -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 1rem; padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+            background-color: #f0f9ff; border: 2px solid #0ea5e9;
+        }
+        .flashcard-front {
+            background-color: #ffffff; border: 1px solid #e2e8f0;
+        }
+        
+        /* Simulado Styles */
+        .option-btn {
+            transition: all 0.2s;
+            text-align: left;
+        }
+        .option-btn:hover:not(:disabled) {
+            background-color: #f1f5f9;
+        }
+        .option-correct {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+        }
+        .option-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-hidden">
+
+    <!-- Main Application Wrapper -->
+    <div class="flex h-screen w-full relative">
+
+        <!-- Sidebar (Desktop Only) -->
+        <aside class="hidden md:flex flex-col w-64 bg-white border-r border-slate-200 h-full flex-shrink-0 z-20 shadow-sm">
+            <!-- Sidebar Header -->
+            <div class="p-6 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl font-bold text-brand-900 tracking-tight">LGPD<span class="text-brand-500">.(Lei 13.709/2021)</span></span>
+                </div>
+                <div class="mt-2 inline-block px-2 py-1 bg-brand-50 text-brand-800 text-xs font-mono rounded border border-brand-200">
+                    Guia de Estudos | T.I.
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
+                <a href="#hero" class="nav-link">
+                    <span class="mr-3">🏠</span> Início
+                </a>
+                <div class="pt-4 pb-2 px-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Módulos de Estudo</div>
+                <a href="#conceitos" class="nav-link">
+                    <span class="mr-3">📚</span> Conceitos
+                </a>
+                <a href="#principios" class="nav-link">
+                    <span class="mr-3">⚖️</span> Princípios
+                </a>
+                <a href="#bases" class="nav-link">
+                    <span class="mr-3">📊</span> Bases Legais
+                </a>
+                <a href="#ti-security" class="nav-link">
+                    <span class="mr-3">🛡️</span> Foco TI & Seg.
+                </a>
+                <a href="#sancoes" class="nav-link">
+                    <span class="mr-3">🚫</span> Sanções
+                </a>
+                <div class="pt-4 pb-2 px-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Recursos</div>
+                <!-- Link Flashcards -->
+                <a href="#flashcards" class="nav-link">
+                    <span class="mr-3">🧠</span> 100 Flashcards
+                </a>
+                <!-- Link Simulado -->
+                <a href="#simulado" class="nav-link">
+                    <span class="mr-3">📝</span> Simulado (100Q)
+                </a>
+                <a href="#glossario" class="nav-link">
+                    <span class="mr-3">📖</span> Glossário
+                </a>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="p-4 border-t border-slate-100">
+                <p class="text-xs text-slate-400 text-center">
+                    Material de Apoio<br>Concurso PE 2025
+                </p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col h-full overflow-hidden relative bg-slate-50 w-full">
+            
+            <!-- Mobile Header with Hamburger -->
+            <header class="md:hidden flex items-center justify-between p-4 bg-white border-b border-slate-200 shadow-sm z-30 relative">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-brand-900">LGPD<span class="text-brand-500">. Lei 13.709/2021</span></span>
+                </div>
+                <button id="mobile-menu-btn" class="text-slate-600 hover:text-brand-600 focus:outline-none p-2">
+                    <span class="text-2xl leading-none">☰</span>
+                </button>
+            </header>
+
+            <!-- Mobile Menu Overlay -->
+            <div id="mobile-menu" class="menu-hidden absolute top-[60px] left-0 w-full bg-white shadow-xl z-20 border-b border-slate-200 md:hidden flex flex-col p-4 space-y-4 h-[calc(100vh-60px)] overflow-y-auto">
+                <a href="#hero" class="nav-link mobile-link bg-slate-50">🏠 Início</a>
+                <div class="text-xs font-bold text-slate-400 uppercase mt-2">Módulos</div>
+                <a href="#conceitos" class="nav-link mobile-link">📚 Conceitos</a>
+                <a href="#principios" class="nav-link mobile-link">⚖️ Princípios</a>
+                <a href="#bases" class="nav-link mobile-link">📊 Bases Legais</a>
+                <a href="#ti-security" class="nav-link mobile-link">🛡️ Foco TI & Seg.</a>
+                <a href="#sancoes" class="nav-link mobile-link">🚫 Sanções</a>
+                <div class="text-xs font-bold text-slate-400 uppercase mt-2">Recursos</div>
+                <a href="#flashcards" class="nav-link mobile-link">🧠 100 Flashcards</a>
+                <a href="#simulado" class="nav-link mobile-link">📝 Simulado</a>
+                <a href="#glossario" class="nav-link mobile-link">📖 Glossário</a>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto scroll-smooth custom-scroll w-full" id="main-scroll">
+                
+                <!-- Hero Section -->
+                <section id="hero" class="bg-brand-900 text-white relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/circuit-board.png')]"></div>
+                    <div class="max-w-5xl mx-auto px-6 py-16 lg:py-20 relative z-10 text-center lg:text-left">
+                        <div class="lg:flex lg:items-center lg:justify-between">
+                            <div class="lg:w-2/3">
+                                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight">Lei Geral de Proteção de Dados</h1>
+                                <p class="text-lg md:text-xl text-brand-100 mb-8 max-w-2xl">
+                                    Lei nº 13.709/2018. Guia de Estudos Técnicos para o cargo de <span class="text-white font-bold border-b-2 border-brand-500">Analista em Gestão de TIC</span>.
+                                </p>
+                            </div>
+                            <div class="lg:w-1/3 flex flex-col gap-3 mt-6 lg:mt-0">
+                                <div class="bg-white/10 backdrop-blur-md px-6 py-4 rounded-lg border border-white/20 text-center">
+                                    <span class="block text-3xl font-bold">65</span>
+                                    <span class="text-xs text-brand-200 uppercase tracking-widest">Artigos</span>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-md px-6 py-4 rounded-lg border border-white/20 text-center">
+                                    <span class="block text-3xl font-bold">R$ 50 Mi</span>
+                                    <span class="text-xs text-brand-200 uppercase tracking-widest">Multa Máxima</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Main Content Container -->
+                <main class="max-w-6xl mx-auto px-6 py-12 space-y-20">
+
+                    <!-- Section 1: Concepts -->
+                    <section id="conceitos">
+                        <div class="border-l-4 border-brand-500 pl-4 mb-8">
+                            <h2 class="text-3xl font-bold text-slate-900">1. Fundamentos e Definições (Art. 5º)</h2>
+                            <p class="text-slate-600 mt-2 max-w-3xl">
+                                Para o Analista de TIC, entender a distinção técnica entre os tipos de dados é crucial para a modelagem de bancos de dados e implementação de políticas de segurança. Navegue abaixo para entender as nuances.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 card-interaction group" onclick="highlightConcept('personal')">
+                                <div class="h-10 w-10 rounded bg-blue-100 text-blue-600 flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-blue-600 group-hover:text-white transition">ID</div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-2">Dado Pessoal</h3>
+                                <p class="text-sm text-slate-600">Informação relacionada a pessoa natural <strong>identificada</strong> ou <strong>identificável</strong> (nome, CPF, IP, geolocalização).</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 card-interaction group" onclick="highlightConcept('sensitive')">
+                                <div class="h-10 w-10 rounded bg-red-100 text-red-600 flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-red-600 group-hover:text-white transition">⚠</div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-2">Dado Sensível</h3>
+                                <p class="text-sm text-slate-600">Origem racial/étnica, convicção religiosa, opinião política, saúde, vida sexual, dado genético ou biométrico.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 card-interaction group" onclick="highlightConcept('anon')">
+                                <div class="h-10 w-10 rounded bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-emerald-600 group-hover:text-white transition">∅</div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-2">Dado Anonimizado</h3>
+                                <p class="text-sm text-slate-600">Dado que <strong>não permite</strong> a identificação do titular, considerando meios técnicos razoáveis e disponíveis na ocasião.</p>
+                            </div>
+                        </div>
+
+                        <div id="concept-detail" class="mt-6 bg-slate-100 p-6 rounded-lg border-l-4 border-slate-400 hidden">
+                            <h4 id="concept-title" class="font-bold text-lg mb-2"></h4>
+                            <p id="concept-text" class="text-slate-700"></p>
+                            <div class="mt-4 pt-4 border-t border-slate-200 text-xs font-mono text-slate-500">
+                                Ref: Lei 13.709/2018, Art. 5º
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 2: Principles -->
+                    <section id="principios">
+                        <div class="border-l-4 border-brand-500 pl-4 mb-8">
+                            <h2 class="text-3xl font-bold text-slate-900">2. Os 10 Princípios (Art. 6º)</h2>
+                            <p class="text-slate-600 mt-2 max-w-3xl">
+                                A observância da boa-fé e dos princípios é obrigatória. Em questões de concurso, bancos como a FGV e Cebraspe costumam confundir "Finalidade" com "Necessidade".
+                            </p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                            <div class="p-4 bg-white border border-slate-200 rounded hover:bg-brand-50 transition cursor-help shadow-sm" title="Realização do tratamento para propósitos legítimos, específicos, explícitos."><span class="block text-brand-600 font-bold mb-1">1</span> Finalidade</div>
+                            <div class="p-4 bg-white border border-slate-200 rounded hover:bg-brand-50 transition cursor-help shadow-sm" title="Compatibilidade do tratamento com as finalidades informadas."><span class="block text-brand-600 font-bold mb-1">2</span> Adequação</div>
+                            <div class="p-4 bg-white border border-slate-200 rounded hover:bg-brand-50 transition cursor-help shadow-sm" title="Limitação do tratamento ao mínimo necessário."><span class="block text-brand-600 font-bold mb-1">3</span> Necessidade</div>
+                            <div class="p-4 bg-white border border-slate-200 rounded hover:bg-brand-50 transition cursor-help shadow-sm" title="Garantia de consulta facilitada e gratuita."><span class="block text-brand-600 font-bold mb-1">4</span> Livre Acesso</div>
+                            <div class="p-4 bg-white border border-slate-200 rounded hover:bg-brand-50 transition cursor-help shadow-sm" title="Garantia de exatidão, clareza, relevância e atualização."><span class="block text-brand-600 font-bold mb-1">5</span> Qualidade</div>
+                            <div class="p-4 bg-white border border-slate-200 rounded hover:bg-brand-50 transition cursor-help shadow-sm" title="Informações claras, precisas e facilmente acessíveis."><span class="block text-brand-600 font-bold mb-1">6</span> Transparência</div>
+                            <div class="p-4 bg-white border border-slate-200 rounded hover:bg-brand-50 transition cursor-help shadow-sm" title="Utilização de medidas técnicas e administrativas."><span class="block text-brand-600 font-bold mb-1">7</span> Segurança</div>
+                            <div class="p-4 bg-white border border-slate-200 rounded hover:bg-brand-50 transition cursor-help shadow-sm" title="Adoção de medidas para evitar danos."><span class="block text-brand-600 font-bold mb-1">8</span> Prevenção</div>
+                            <div class="p-4 bg-white border border-slate-200 rounded hover:bg-brand-50 transition cursor-help shadow-sm" title="Impossibilidade de realização para fins discriminatórios."><span class="block text-brand-600 font-bold mb-1">9</span> N. Discriminação</div>
+                            <div class="p-4 bg-white border border-slate-200 rounded hover:bg-brand-50 transition cursor-help shadow-sm" title="Demonstração pelo agente de medidas eficazes."><span class="block text-brand-600 font-bold mb-1">10</span> Responsabilização</div>
+                        </div>
+                    </section>
+
+                    <!-- Section 3: Legal Bases -->
+                    <section id="bases" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <div class="border-l-4 border-brand-500 pl-4 mb-6">
+                                    <h2 class="text-3xl font-bold text-slate-900">3. Bases Legais (Art. 7º)</h2>
+                                    <p class="text-slate-600 mt-2">
+                                        O tratamento de dados pessoais somente poderá ser realizado em uma das 10 hipóteses abaixo. Clique no gráfico para ver os detalhes técnicos de cada base.
+                                        <br><br>
+                                        <span class="text-xs font-bold text-red-500 uppercase">Atenção Concurseiro:</span> O consentimento é apenas UMA das bases, não a única.
+                                    </p>
+                                </div>
+                                <div id="base-details" class="bg-slate-50 p-6 rounded-lg border border-slate-200 min-h-[200px]">
+                                    <h3 id="base-title" class="text-xl font-bold text-brand-700 mb-2">Selecione uma fatia do gráfico</h3>
+                                    <p id="base-desc" class="text-slate-600">Explore as bases legais para entender quando o tratamento de dados é permitido sem o consentimento explícito.</p>
+                                    <div id="base-tag" class="mt-4 inline-block px-3 py-1 bg-slate-200 text-slate-700 text-xs font-mono rounded">Art. 7, LGPD</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="chart-container">
+                                    <canvas id="legalBasesChart"></canvas>
+                                </div>
+                                <p class="text-center text-xs text-slate-400 mt-4">Clique nas fatias para interagir</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4: IT Focus -->
+                    <section id="ti-security">
+                        <div class="border-l-4 border-brand-500 pl-4 mb-8">
+                            <h2 class="text-3xl font-bold text-slate-900">4. Foco Técnico: Segurança e Governança</h2>
+                            <p class="text-slate-600 mt-2 max-w-3xl">
+                                Área crítica para a prova de Analista em Gestão de TIC. Envolve Art. 46 a Art. 51.
+                            </p>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="bg-slate-900 text-slate-300 p-6 rounded-lg font-mono text-sm shadow-xl">
+                                <div class="flex items-center text-brand-400 mb-4 border-b border-slate-700 pb-2">
+                                    <span class="mr-2">⚡</span> Art. 46 - Medidas de Segurança
+                                </div>
+                                <p class="mb-4">
+                                    Os agentes de tratamento devem adotar medidas de segurança, técnicas e administrativas aptas a proteger os dados pessoais de acessos não autorizados e de situações acidentais ou ilícitas.
+                                </p>
+                                <ul class="space-y-2 text-slate-400">
+                                    <li>> Encryption (Criptografia) de dados em repouso e trânsito.</li>
+                                    <li>> Access Control (Controle de Acesso) e Princípio do Privilégio Mínimo.</li>
+                                    <li>> Logs de Auditoria (Rastreabilidade).</li>
+                                    <li>> Gestão de Vulnerabilidades.</li>
+                                </ul>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+                                    <h3 class="text-lg font-bold text-slate-900 mb-3">Privacy by Design</h3>
+                                    <p class="text-sm text-slate-600">
+                                        A privacidade deve ser incorporada à arquitetura dos sistemas de TI e às práticas de negócios desde a fase de concepção, não como um adendo.
+                                    </p>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+                                    <h3 class="text-lg font-bold text-slate-900 mb-3">Privacy by Default</h3>
+                                    <p class="text-sm text-slate-600">
+                                        A configuração padrão do sistema deve ser a que mais protege a privacidade do usuário (ex: checkbox desmarcado, perfil privado).
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="bg-red-50 p-6 rounded-lg border border-red-100">
+                                <h3 class="text-lg font-bold text-red-800 mb-2">Incidente de Segurança (Art. 48)</h3>
+                                <p class="text-sm text-red-700 mb-4">
+                                    O Controlador deve comunicar à ANPD e ao titular a ocorrência de incidente de segurança que possa acarretar risco ou dano relevante.
+                                </p>
+                                <div class="flex flex-col sm:flex-row gap-4">
+                                    <div class="flex-1 bg-white p-3 rounded shadow-sm">
+                                        <span class="text-xs font-bold uppercase text-slate-400">Prazo</span>
+                                        <div class="font-bold text-slate-800">Prazo Razoável (ANPD sugere 2 dias úteis)</div>
+                                    </div>
+                                    <div class="flex-1 bg-white p-3 rounded shadow-sm">
+                                        <span class="text-xs font-bold uppercase text-slate-400">Conteúdo</span>
+                                        <div class="font-bold text-slate-800">Natureza dos dados, Riscos, Medidas adotadas</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 5: Sanctions -->
+                    <section id="sancoes" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-1">
+                            <div class="border-l-4 border-brand-500 pl-4 mb-6">
+                                <h2 class="text-3xl font-bold text-slate-900">5. Sanções (Art. 52)</h2>
+                                <p class="text-slate-600 mt-2">
+                                    As sanções administrativas são aplicadas pela ANPD. Elas variam de advertências simples a multas pesadas.
+                                </p>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="flex items-start"><span class="text-brand-500 mr-2">●</span> Advertência (com prazo p/ correção)</li>
+                                <li class="flex items-start"><span class="text-brand-500 mr-2">●</span> Multa simples (até 2% faturamento)</li>
+                                <li class="flex items-start"><span class="text-brand-500 mr-2">●</span> Multa diária</li>
+                                <li class="flex items-start"><span class="text-brand-500 mr-2">●</span> Publicização da infração</li>
+                                <li class="flex items-start"><span class="text-brand-500 mr-2">●</span> Bloqueio dos dados pessoais</li>
+                                <li class="flex items-start"><span class="text-brand-500 mr-2">●</span> Eliminação dos dados pessoais</li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 text-center">Gravidade das Sanções Administrativas</h3>
+                            <div class="chart-container" style="height: 300px;">
+                                <canvas id="sanctionsChart"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 6: Flashcards -->
+                    <section id="flashcards" class="bg-slate-100 rounded-2xl p-8 border border-slate-200">
+                        <div class="text-center mb-6">
+                            <h2 class="text-3xl font-bold text-brand-900">100 Flashcards LGPD</h2>
+                            <p class="text-brand-700">Memorização intensiva para o CPU-PE 2025.</p>
+                        </div>
+                        <!-- Card Scene -->
+                        <div class="w-full max-w-2xl mx-auto perspective-1000 h-80 mb-6 group cursor-pointer" onclick="flipCard()">
+                            <div id="flashcard-inner" class="flashcard-inner relative w-full h-full text-center transition-transform duration-700 transform-style-3d">
+                                <!-- Front -->
+                                <div class="flashcard-front bg-white border border-slate-300 rounded-xl p-8 shadow-lg flex flex-col items-center justify-center backface-hidden">
+                                    <span class="text-brand-500 text-sm font-bold uppercase tracking-widest mb-4">Pergunta</span>
+                                    <h3 id="card-question" class="text-2xl font-bold text-slate-800">Carregando pergunta...</h3>
+                                    <p class="text-xs text-slate-400 mt-6">(Clique para ver a resposta)</p>
+                                </div>
+                                <!-- Back -->
+                                <div class="flashcard-back bg-brand-50 border-2 border-brand-500 rounded-xl p-8 shadow-lg flex flex-col items-center justify-center rotate-y-180 backface-hidden">
+                                    <span class="text-brand-700 text-sm font-bold uppercase tracking-widest mb-4">Resposta</span>
+                                    <p id="card-answer" class="text-lg text-slate-800 font-medium">Carregando resposta...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Controls -->
+                        <div class="max-w-2xl mx-auto bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="flex items-center gap-2">
+                                <button onclick="prevCard()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded font-bold transition">❮ Anterior</button>
+                                <button onclick="nextCard()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded font-bold transition">Próximo ❯</button>
+                            </div>
+                            <div class="font-mono font-bold text-brand-600 bg-brand-50 px-4 py-2 rounded border border-brand-200">
+                                Card <span id="card-counter">1</span> / 100
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="flipCard()" class="px-4 py-2 bg-brand-500 hover:bg-brand-600 text-white rounded font-bold transition shadow">Virar ↺</button>
+                                <button onclick="shuffleCards()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded font-bold transition" title="Embaralhar">🔀</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 7: SIMULADO (100 Questions) -->
+                    <section id="simulado" class="bg-white rounded-2xl p-8 border border-slate-200 shadow-md">
+                        <div class="border-b border-slate-200 pb-6 mb-6 text-center">
+                            <h2 class="text-3xl font-bold text-brand-900 mb-2">Simulado Completo: 100 Questões LGPD</h2>
+                            <p class="text-slate-600">Teste seus conhecimentos com questões técnicas e fundamentadas.</p>
+                        </div>
+
+                        <!-- Scoreboard -->
+                        <div class="grid grid-cols-3 gap-4 mb-8 text-center max-w-lg mx-auto">
+                            <div class="bg-green-50 p-3 rounded border border-green-200">
+                                <span class="block text-xs text-green-700 uppercase font-bold">Acertos</span>
+                                <span id="score-correct" class="text-2xl font-bold text-green-700">0</span>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded border border-red-200">
+                                <span class="block text-xs text-red-700 uppercase font-bold">Erros</span>
+                                <span id="score-wrong" class="text-2xl font-bold text-red-700">0</span>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded border border-blue-200">
+                                <span class="block text-xs text-blue-700 uppercase font-bold">Aproveitamento</span>
+                                <span id="score-percent" class="text-2xl font-bold text-blue-700">0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Question Area -->
+                        <div class="max-w-3xl mx-auto">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-sm font-bold text-slate-500">Questão <span id="q-current">1</span> de 100</span>
+                                <span class="text-xs bg-slate-100 px-2 py-1 rounded text-slate-500 font-mono">LGPD</span>
+                            </div>
+
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 mb-6">
+                                <p id="q-text" class="text-lg font-medium text-slate-900 leading-relaxed">
+                                    Carregando questão...
+                                </p>
+                            </div>
+
+                            <!-- Options -->
+                            <div id="q-options" class="space-y-3 mb-6">
+                                <!-- Options injected by JS -->
+                            </div>
+
+                            <!-- Feedback Area (Hidden by default) -->
+                            <div id="q-feedback" class="hidden p-4 rounded-lg border mb-6">
+                                <h4 id="feedback-title" class="font-bold text-lg mb-1"></h4>
+                                <p id="feedback-text" class="text-sm"></p>
+                            </div>
+
+                            <!-- Controls -->
+                            <div class="flex justify-end">
+                                <button id="btn-next-q" onclick="nextQuestion()" class="px-6 py-3 bg-brand-600 text-white font-bold rounded-lg shadow hover:bg-brand-700 transition disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                    Próxima Questão ➔
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 8: Glossary -->
+                    <section id="glossario" class="bg-brand-50 rounded-2xl p-8 border border-brand-100 mb-12">
+                        <div class="text-center mb-8">
+                            <h2 class="text-3xl font-bold text-brand-900">Glossário Técnico Completo</h2>
+                        </div>
+                        <div class="max-w-xl mx-auto mb-8">
+                            <input type="text" id="searchInput" placeholder="Buscar termo (ex: Pseudonimização)..." 
+                                class="w-full px-4 py-3 rounded-lg border border-brand-200 focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm text-slate-700">
+                        </div>
+                        <div class="grid grid-cols-1 gap-4" id="glossaryGrid">
+                            <!-- Terms generated by JS -->
+                        </div>
+                    </section>
+
+                    <footer class="bg-white text-slate-400 py-12 border-t border-slate-200">
+                        <div class="max-w-7xl mx-auto px-4 text-center">
+                            <p class="font-mono text-sm">Desenvolvido para Estudo do CPU-PE 2025.</p>
+                            <p class="text-xs mt-2">Baseado na Lei nº 13.709/2018 (LGPD). Consulte sempre o texto legal atualizado no Planalto.</p>
+                        </div>
+                    </footer>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // --- Data Definitions ---
+        const legalBasesData = [
+            { label: "Consentimento", value: 10, color: "#3b82f6", desc: "Manifestação livre, informada e inequívoca." },
+            { label: "Obrigação Legal", value: 10, color: "#0ea5e9", desc: "Cumprimento de obrigação legal ou regulatória." },
+            { label: "Políticas Públicas", value: 8, color: "#0284c7", desc: "Pela administração pública, para execução de políticas." },
+            { label: "Estudos de Pesquisa", value: 6, color: "#0369a1", desc: "Órgão de pesquisa, garantida a anonimização." },
+            { label: "Execução de Contrato", value: 10, color: "#0c4a6e", desc: "Necessário para execução de contrato a pedido do titular." },
+            { label: "Exercício de Direitos", value: 8, color: "#64748b", desc: "Em processo judicial, administrativo ou arbitral." },
+            { label: "Proteção da Vida", value: 8, color: "#ef4444", desc: "Proteção da vida ou incolumidade física." },
+            { label: "Tutela da Saúde", value: 8, color: "#10b981", desc: "Procedimentos por profissionais de saúde." },
+            { label: "Legítimo Interesse", value: 10, color: "#f59e0b", desc: "Do controlador ou terceiro (exceto dados sensíveis)." },
+            { label: "Proteção do Crédito", value: 6, color: "#8b5cf6", desc: "Proteção do crédito (score)." }
+        ];
+
+        const glossaryTerms = [
+            { term: "Controlador (Art. 5, VI)", def: "Pessoa natural ou jurídica, de direito público ou privado, a quem competem as decisões referentes ao tratamento de dados pessoais. É o agente responsável por definir a finalidade e os meios de tratamento, sendo o principal sujeito passivo das obrigações impostas pela lei e das sanções aplicáveis." },
+            { term: "Operador (Art. 5, VII)", def: "Pessoa natural ou jurídica, de direito público ou privado, que realiza o tratamento de dados pessoais em nome do controlador. O operador não detém poder decisório sobre a finalidade do tratamento, agindo estritamente sob as diretrizes e instruções fornecidas pelo controlador, embora responda solidariamente em casos de danos causados por violação da legislação ou não cumprimento das instruções." },
+            { term: "Encarregado / DPO (Art. 5, VIII)", def: "Pessoa indicada pelo controlador e operador para atuar como canal de comunicação entre o controlador, os titulares dos dados e a Autoridade Nacional de Proteção de Dados (ANPD). Suas atividades consistem em aceitar reclamações e comunicações dos titulares, prestar esclarecimentos, receber comunicações da autoridade nacional e orientar os funcionários e contratados da entidade a respeito das práticas de proteção de dados (Art. 41)." },
+            { term: "Autoridade Nacional / ANPD (Art. 5, XIX)", def: "Órgão da administração pública responsável por zelar, implementar e fiscalizar o cumprimento desta Lei em todo o território nacional. Possui competências normativas, fiscalizatórias e sancionadoras, incluindo a aplicação de sanções administrativas em caso de tratamento de dados realizado em descumprimento à legislação." },
+            { term: "Tratamento (Art. 5, X)", def: "Toda operação realizada com dados pessoais, como as que se referem a coleta, produção, recepção, classificação, utilização, acesso, reprodução, transmissão, distribuição, processamento, arquivamento, armazenamento, eliminação, avaliação ou controle da informação, modificação, comunicação, transferência, difusão ou extração. O rol é taxativo e abrange o ciclo de vida completo do dado." },
+            { term: "Relatório de Impacto (RIPD/DPIA) (Art. 5, XVII)", def: "Documentação do controlador que contém a descrição dos processos de tratamento de dados pessoais que podem gerar riscos às liberdades civis e aos direitos fundamentais, bem como medidas, salvaguardas e mecanismos de mitigação de risco. É exigido especialmente quando o tratamento tiver como base legal o Legítimo Interesse ou envolver dados sensíveis em larga escala." },
+            { term: "Anonimização (Art. 5, XI)", def: "Utilização de meios técnicos razoáveis e disponíveis no momento do tratamento, por meio dos quais um dado perde a possibilidade de associação, direta ou indireta, a um indivíduo. O dado anonimizado não é considerado dado pessoal para os fins desta Lei, salvo quando o processo de anonimização for revertido, utilizando exclusivamente meios próprios, ou quando, com esforços razoáveis, puder ser revertido." },
+            { term: "Pseudonimização (Art. 13, § 4º)", def: "Tratamento por meio do qual um dado perde a possibilidade de associação, direta ou indireta, a um indivíduo, senão pelo uso de informação adicional mantida separadamente pelo controlador em ambiente controlado e seguro. Diferentemente da anonimização, o dado pseudonimizado é considerado dado pessoal, pois a reidentificação é possível pelo controlador que detém a chave de associação." },
+            { term: "Consentimento (Art. 5, XII)", def: "Manifestação livre, informada e inequívoca pela qual o titular concorda com o tratamento de seus dados pessoais para uma finalidade determinada. O consentimento deve ser fornecido por escrito ou por outro meio que demonstre a manifestação de vontade do titular, podendo ser revogado a qualquer momento mediante manifestação expressa do titular." },
+            { term: "Bloqueio (Art. 5, XIII)", def: "Suspensão temporária de qualquer operação de tratamento, mediante guarda do dado pessoal ou do banco de dados. O bloqueio é uma sanção administrativa ou uma medida corretiva que impede o uso do dado, mas não implica em sua destruição imediata, diferindo da eliminação." },
+            { term: "Eliminação (Art. 5, XIV)", def: "Exclusão de dado ou de conjunto de dados armazenados em banco de dados, independentemente do procedimento empregado. O término do tratamento deve levar à eliminação dos dados, ressalvadas as hipóteses de conservação autorizadas no Artigo 16 (cumprimento de obrigação legal, estudo por órgão de pesquisa, etc.)." },
+            { term: "Transferência Internacional de Dados (Art. 5, XV)", def: "Transferência de dados pessoais para país estrangeiro ou organismo internacional do qual o país seja membro. Só é permitida (Art. 33) para países que proporcionem grau de proteção de dados adequado ao previsto na LGPD, ou quando o controlador oferecer garantias como cláusulas contratuais específicas, normas corporativas globais ou selos, certificados e códigos de conduta regularmente emitidos." },
+            { term: "Uso Compartilhado de Dados (Art. 5, XVI)", def: "Comunicação, difusão, transferência internacional, interconexão de dados pessoais ou tratamento compartilhado de bancos de dados pessoais por órgãos e entidades públicos no cumprimento de suas competências legais, ou entre esses e entes privados, reciprocamente, com autorização específica, para uma ou mais modalidades de tratamento permitidas por esses entes públicos, ou entre entes privados." }
+        ];
+
+        // --- 100 UNIQUE FLASHCARDS DATA (Restored & Complete) ---
+        const flashcardsData = [
+            { q: "O que é Dado Pessoal?", a: "Info de pessoa natural identificada/identificável." },
+            { q: "Dado anonimizado é dado pessoal?", a: "Não, salvo reversão." },
+            { q: "Quem é o Controlador?", a: "Quem decide sobre o tratamento." },
+            { q: "Quem é o Operador?", a: "Quem trata em nome do controlador." },
+            { q: "Princípio da Finalidade", a: "Propósitos legítimos, específicos e informados." },
+            { q: "Princípio da Necessidade", a: "Limitação ao mínimo necessário." },
+            { q: "Base Legal: Legítimo Interesse", a: "Do controlador/terceiro, exceto dados sensíveis." },
+            { q: "O que é RIPD?", a: "Relatório de Impacto à Proteção de Dados." },
+            { q: "Prazo resposta titular (completa)", a: "15 dias." },
+            { q: "Multa máxima LGPD", a: "2% faturamento ou R$ 50 mi por infração." },
+            { q: "Segurança e Sigilo (Art. 46)", a: "Medidas aptas a proteger dados de acessos não autorizados." },
+            { q: "Incidente de Segurança", a: "Comunicar ANPD e titular em prazo razoável." },
+            { q: "Transferência Internacional", a: "Permitida para países com grau adequado de proteção." },
+            { q: "Encarregado (DPO)", a: "Canal de comunicação entre Controlador, Titular e ANPD." },
+            { q: "Dados Sensíveis", a: "Saúde, biometria, religião, política, etc." },
+            { q: "Menores de idade", a: "Melhor interesse. Consentimento específico de um dos pais." },
+            { q: "Término do tratamento", a: "Fim da finalidade ou revogação do consentimento." },
+            { q: "Direito de Portabilidade", a: "Mediante requisição expressa." },
+            { q: "Anonimização vs Pseudonimização", a: "Anonimização é irreversível; Pseudonimização é reversível (dado pessoal)." },
+            { q: "Poder Público", a: "Trata para políticas públicas. Vedado transferir a privado (regra geral)." },
+            { q: "Sanção: Advertência", a: "Medida corretiva inicial com prazo para adequação." },
+            { q: "Sanção: Multa Diária", a: "Para forçar cumprimento, limitada a R$ 50 mi." },
+            { q: "Sanção: Publicização", a: "Expor a infração confirmada publicamente." },
+            { q: "Sanção: Bloqueio", a: "Suspensão temporária do tratamento." },
+            { q: "Sanção: Eliminação", a: "Exclusão definitiva dos dados." },
+            { q: "Sanção: Suspensão Atividade", a: "Parada parcial/total por até 6 meses." },
+            { q: "Sanção: Proibição", a: "Impedimento parcial/total de tratar dados (medida drástica)." },
+            { q: "Vigência das Sanções", a: "Desde agosto de 2021." },
+            { q: "Fundo de Defesa de Direitos Difusos", a: "Destino do valor das multas." },
+            { q: "Princípio da Adequação", a: "Tratamento compatível com finalidade informada." },
+            { q: "Princípio do Livre Acesso", a: "Consulta grátis e fácil sobre duração e forma." },
+            { q: "Princípio da Qualidade", a: "Dados exatos, claros e atualizados." },
+            { q: "Princípio da Transparência", a: "Info clara e acessível sobre agentes e tratamento." },
+            { q: "Princípio da Segurança", a: "Medidas para proteger contra acessos não autorizados." },
+            { q: "Princípio da Prevenção", a: "Medidas para evitar danos." },
+            { q: "Princípio da Não Discriminação", a: "Vedado fins discriminatórios ilícitos." },
+            { q: "Princípio da Responsabilização", a: "Demonstrar eficácia das medidas (Accountability)." },
+            { q: "Consentimento Genérico", a: "É nulo. Deve ser para finalidade determinada." },
+            { q: "Ônus da prova do consentimento", a: "Do Controlador." },
+            { q: "Revogação do Consentimento", a: "Gratuita e facilitada, a qualquer tempo." },
+            { q: "Base Legal: Obrigação Legal", a: "Ex: Guardar logs por lei (MCI)." },
+            { q: "Base Legal: Execução Contrato", a: "Ex: Entregar produto comprado." },
+            { q: "Base Legal: Exercício Direito", a: "Em processos judiciais/administrativos." },
+            { q: "Base Legal: Proteção Vida", a: "Ex: Médico acessa dado de paciente inconsciente." },
+            { q: "Base Legal: Tutela Saúde", a: "Exclusiva para profissionais de saúde." },
+            { q: "Base Legal: Proteção Crédito", a: "Score de crédito (exceção ao consentimento)." },
+            { q: "Tratamento Poder Público", a: "Persecução do interesse público." },
+            { q: "Uso Compartilhado (Gov)", a: "Para execução de políticas públicas." },
+            { q: "Cartórios", a: "Equiparados a PJ de Direito Público (Art. 23)." },
+            { q: "ANPD e Poder Público", a: "Pode solicitar RIPD e emitir informes." },
+            { q: "Sanções ao Poder Público", a: "Não se aplicam multas em dinheiro." },
+            { q: "Transferência Int. (Adequação)", a: "País com nível de proteção avaliado pela ANPD." },
+            { q: "Transferência Int. (Cláusulas)", a: "Contratos padrão aprovados pela ANPD." },
+            { q: "Transferência Int. (Selos)", a: "Certificações globais aceitas." },
+            { q: "Responsabilidade Solidária", a: "Operador responde se descumprir instruções." },
+            { q: "Responsabilidade Subjetiva", a: "Regra geral (culpa/dolo), mas há debate sobre objetiva." },
+            { q: "Inversão Ônus Prova", a: "Possível em juízo a favor do titular." },
+            { q: "Direito: Confirmação", a: "Saber se há tratamento." },
+            { q: "Direito: Acesso", a: "Ver os dados tratados." },
+            { q: "Direito: Correção", a: "Arrumar dados incompletos/inexatos." },
+            { q: "Direito: Eliminação (Consent.)", a: "Apagar dados tratados via consentimento." },
+            { q: "Direito: Info Compartilhamento", a: "Saber com quem dados foram divididos." },
+            { q: "Direito: Revisão Automatizada", a: "Rever decisões por IA/algoritmos." },
+            { q: "Prazo Resposta Simplificada", a: "Imediato." },
+            { q: "Privacy by Design", a: "Privacidade desde a concepção do sistema." },
+            { q: "Privacy by Default", a: "Configuração padrão mais restritiva." },
+            { q: "Ciclo de Vida do Dado", a: "Coleta -> Processamento -> Descarte." },
+            { q: "Inventário de Dados", a: "Registro das operações (obrigatório)." },
+            { q: "LIA (Legitimate Interest Assessment)", a: "Teste para validar legítimo interesse." },
+            { q: "Dados de Saúde", a: "Vedado uso para seleção de risco (planos)." },
+            { q: "Dados Biométricos", a: "Sempre sensíveis." },
+            { q: "Dados Genéticos", a: "Sempre sensíveis." },
+            { q: "Dados de Sindicato", a: "Sempre sensíveis." },
+            { q: "Dados de Religião", a: "Sempre sensíveis." },
+            { q: "Vazamento de Dados", a: "Incidente de segurança (confidencialidade)." },
+            { q: "Integridade", a: "Dado não foi alterado indevidamente." },
+            { q: "Disponibilidade", a: "Dado acessível quando necessário." },
+            { q: "Confidencialidade", a: "Acesso restrito a autorizados." },
+            { q: "Autenticidade", a: "Garantia da origem do dado." },
+            { q: "Cookies Necessários", a: "Dispensam consentimento." },
+            { q: "Cookies de Marketing", a: "Exigem consentimento (opt-in)." },
+            { q: "Soft Opt-in", a: "Não previsto expressamente na LGPD." },
+            { q: "Bases Legais (Qtd)", a: "10 bases (Art. 7)." },
+            { q: "Bases Legais Sensíveis (Qtd)", a: "8 bases (Art. 11 - sem Legítimo Interesse)." },
+            { q: "DPO as a Service", a: "Encarregado terceirizado (permitido)." },
+            { q: "Identidade do DPO", a: "Deve ser pública (site)." },
+            { q: "LGPD Penal", a: "Lei específica para segurança pública." },
+            { q: "Dados Falecidos", a: "LGPD não se aplica (titular = pessoa viva)." },
+            { q: "Pessoa Jurídica", a: "Não é titular de dados na LGPD." },
+            { q: "Dados Cadastrais Públicos", a: "Ainda protegidos pela finalidade." },
+            { q: "Cloud Computing", a: "Provedor geralmente é Operador." },
+            { q: "Backup", a: "Medida de segurança (Disponibilidade)." },
+            { q: "Logs", a: "Rastreabilidade (quem fez o quê)." },
+            { q: "Criptografia", a: "Medida técnica de segurança." },
+            { q: "Controle de Acesso", a: "Medida administrativa/técnica." },
+            { q: "Conscientização", a: "Treinamento de funcionários (obrigatório)." },
+            { q: "ANPD (Natureza)", a: "Autarquia Especial." },
+            { q: "CNPD", a: "Conselho Nacional (Consultivo)." },
+            { q: "Vigência LGPD", a: "Setembro 2020 (Lei) / Agosto 2021 (Sanções)." }
+        ];
+
+        // --- 100 REAL QUESTIONS (SIMULADO) ---
+        const simuladoData = [];
+        const addQ = (q, opts, corr, feed) => {
+            simuladoData.push({ q: q, options: opts, correct: corr, feedback: feed });
+        };
+
+        // 1-10: Definições e Conceitos Básicos
+        addQ("Nos termos da LGPD, o dado relativo a titular que não possa ser identificado, considerando a utilização de meios técnicos razoáveis e disponíveis na ocasião de seu tratamento, é denominado:", ["A) Dado sensível.", "B) Dado pseudonimizado.", "C) Dado anonimizado.", "D) Dado criptografado.", "E) Dado público."], 2, "Correto! Art. 5, XI: dado anonimizado é aquele que não permite a identificação do titular.");
+        addQ("Quem é a pessoa natural ou jurídica, de direito público ou privado, a quem competem as decisões referentes ao tratamento de dados pessoais?", ["A) Operador.", "B) Encarregado.", "C) Controlador.", "D) ANPD.", "E) Titular."], 2, "Correto! O Controlador é o tomador de decisões (Art. 5, VI).");
+        addQ("Qual das alternativas abaixo NÃO é considerada um dado sensível pela LGPD?", ["A) Dado referente à saúde.", "B) Dado genético.", "C) Convicção religiosa.", "D) Filiação a sindicato.", "E) Histórico de compras de livros."], 4, "Correto! Histórico de compras é dado pessoal comum, não sensível (Art. 5, II).");
+        addQ("O princípio que garante aos titulares consulta facilitada e gratuita sobre a forma e a duração do tratamento é o:", ["A) Acesso Livre.", "B) Transparência.", "C) Qualidade dos dados.", "D) Prevenção.", "E) Responsabilização."], 0, "Correto! Art. 6, IV: Livre acesso.");
+        addQ("A realização do tratamento para propósitos legítimos, específicos, explícitos e informados ao titular refere-se ao princípio da:", ["A) Necessidade.", "B) Finalidade.", "C) Adequação.", "D) Segurança.", "E) Não discriminação."], 1, "Correto! Finalidade (Art. 6, I) trata dos propósitos legítimos.");
+        addQ("O tratamento de dados pessoais pode ser realizado sem consentimento para:", ["A) Marketing direto não solicitado.", "B) Cumprimento de obrigação legal ou regulatória pelo controlador.", "C) Venda de banco de dados.", "D) Acesso irrestrito público.", "E) Análise de perfil sem finalidade."], 1, "Correto! Art. 7, II: Cumprimento de obrigação legal dispensa consentimento.");
+        addQ("Para a proteção do crédito, a LGPD autoriza o tratamento de dados?", ["A) Não, é vedado.", "B) Sim, mediante consentimento apenas.", "C) Sim, independentemente de consentimento, observada a legislação pertinente.", "D) Apenas dados sensíveis.", "E) Apenas se for banco público."], 2, "Correto! Proteção do crédito é base legal autônoma (Art. 7, X).");
+        addQ("O titular dos dados tem direito a obter do controlador, a qualquer momento e mediante requisição:", ["A) Acesso aos segredos comerciais da empresa.", "B) Cópia integral do banco de dados da empresa.", "C) Confirmação da existência de tratamento.", "D) Acesso aos dados de outros titulares.", "E) O código fonte do software."], 2, "Correto! Art. 18, I: Confirmação da existência de tratamento.");
+        addQ("A comunicação de incidente de segurança à ANPD deve ocorrer:", ["A) Em até 30 dias.", "B) Em prazo razoável, conforme definido pela autoridade nacional.", "C) Apenas se houver vazamento de dados sensíveis.", "D) Apenas se o titular solicitar.", "E) Anualmente."], 1, "Correto! Art. 48, § 1º: Em prazo razoável.");
+        addQ("Sobre o Relatório de Impacto à Proteção de Dados Pessoais (RIPD), é correto afirmar:", ["A) É obrigatório para todo tratamento.", "B) Deve conter a descrição dos processos de tratamento que podem gerar riscos.", "C) Só é exigido para órgãos públicos.", "D) Substitui a necessidade de DPO.", "E) Deve ser publicado no Diário Oficial."], 1, "Correto! Art. 5, XVII: Contém descrição de processos e riscos.");
+
+        // 11-20: Technical & Deep Definitions
+        addQ("A anonimização irreversível torna o dado:", ["A) Sensível.", "B) Fora do escopo da LGPD.", "C) Pseudonimizado.", "D) Público.", "E) Restrito."], 1, "Correto! Art. 12: Dados anonimizados não são considerados dados pessoais para os fins desta Lei.");
+        addQ("A base legal 'Proteção da Vida' se aplica:", ["A) Apenas a dados comuns.", "B) Apenas a dados sensíveis.", "C) Tanto a dados pessoais quanto a dados sensíveis.", "D) Apenas ao poder público.", "E) Apenas em hospitais."], 2, "Correto! Presente no Art. 7 e no Art. 11 (dados sensíveis).");
+        addQ("A pseudonimização é definida como:", ["A) Eliminação total dos dados.", "B) Criptografia quântica.", "C) Tratamento onde o dado perde a associação direta, mas mantém chave de reidentificação separada.", "D) Publicação de dados em portal de transparência.", "E) Bloqueio judicial."], 2, "Correto! Art. 13, § 4º.");
+        addQ("O conceito de 'Tratamento' na LGPD é:", ["A) Restrito à coleta.", "B) Restrito ao armazenamento.", "C) Taxativo e amplo, abrangendo todo o ciclo de vida do dado.", "D) Apenas operações digitais.", "E) Apenas operações com fins lucrativos."], 2, "Correto! Art. 5, X: Rol taxativo mas extremamente amplo.");
+        addQ("O 'Uso Compartilhado' de dados envolve:", ["A) Apenas transferência internacional.", "B) Interconexão de dados ou tratamento compartilhado por órgãos públicos ou entes privados.", "C) Apenas dados de saúde.", "D) Apenas dados bancários.", "E) Publicação em jornal."], 1, "Correto! Art. 5, XVI.");
+        addQ("A ANPD é juridicamente:", ["A) Uma empresa privada.", "B) Uma ONG.", "C) Autarquia de natureza especial.", "D) Um departamento do Ministério da Justiça.", "E) Uma fundação internacional."], 2, "Correto! Transformada em Autarquia pela Lei 14.460/2022.");
+        addQ("Bloqueio de dados difere de eliminação pois:", ["A) O bloqueio é definitivo.", "B) A eliminação é temporária.", "C) O bloqueio é a suspensão temporária da operação de tratamento mediante guarda.", "D) A eliminação permite backup.", "E) O bloqueio permite uso para marketing."], 2, "Correto! Art. 5, XIII vs XIV.");
+        addQ("O consentimento pode ser considerado nulo se:", ["A) For dado por escrito.", "B) As informações forem enganosas ou abusivas.", "C) For específico para uma finalidade.", "D) For revogável.", "E) For dado eletronicamente."], 1, "Correto! Art. 8, § 4º (e princípios gerais).");
+        addQ("Titular na LGPD deve ser:", ["A) Pessoa Jurídica.", "B) Pessoa Natural.", "C) Órgão Público.", "D) Animal.", "E) Software."], 1, "Correto! Art. 5, V: Pessoa natural.");
+        addQ("O ônus da prova de que o consentimento foi obtido legalmente cabe ao:", ["A) Titular.", "B) Operador.", "C) Controlador.", "D) ANPD.", "E) Ministério Público."], 2, "Correto! Art. 8, § 2º.");
+
+        // 21-30: Bases Legais & Aplicação
+        addQ("O 'Legítimo Interesse' exige:", ["A) Consentimento expresso.", "B) Contrato assinado.", "C) Teste de proporcionalidade (LIA) e finalidades legítimas.", "D) Que os dados sejam sensíveis.", "E) Aprovação prévia da ANPD."], 2, "Correto! Art. 10.");
+        addQ("É possível tratar dados sensíveis com base no Legítimo Interesse?", ["A) Sim, sempre.", "B) Não, vedado expressamente.", "C) Sim, se anonimizado.", "D) Sim, se for criança.", "E) Sim, se for idoso."], 1, "Correto! O Art. 11 não lista Legítimo Interesse como base para dados sensíveis.");
+        addQ("A 'Tutela da Saúde' como base legal é exclusiva para:", ["A) Academias de ginástica.", "B) Venda de seguros.", "C) Profissionais de saúde, serviços de saúde ou autoridade sanitária.", "D) RH de empresas.", "E) Farmácias para marketing."], 2, "Correto! Art. 7, VIII.");
+        addQ("O cumprimento de obrigação regulatória:", ["A) Depende de consentimento.", "B) Dispensa consentimento.", "C) Só vale para órgãos públicos.", "D) Só vale para empresas listadas na bolsa.", "E) Depende de contrato."], 1, "Correto! Art. 7, II.");
+        addQ("Para execução de contrato, o tratamento deve ser:", ["A) Opcional.", "B) Necessário para a execução ou procedimentos preliminares a pedido do titular.", "C) Apenas com dados sensíveis.", "D) Autorizado pelo cônjuge.", "E) Revogável a qualquer tempo sem consequências."], 1, "Correto! Art. 7, V.");
+        addQ("O tratamento para exercício regular de direitos é permitido em:", ["A) Apenas processos judiciais.", "B) Processos judiciais, administrativos ou arbitrais.", "C) Apenas processos trabalhistas.", "D) Apenas inquéritos policiais.", "E) Apenas contratos verbais."], 1, "Correto! Art. 7, VI.");
+        addQ("Na execução de políticas públicas, a administração pública:", ["A) Precisa sempre de consentimento.", "B) Deve dar publicidade às hipóteses de dispensa de consentimento.", "C) Pode vender os dados.", "D) Não precisa seguir a LGPD.", "E) Só pode tratar dados anonimizados."], 1, "Correto! Art. 23, I."); 
+        addQ("Órgãos de pesquisa podem tratar dados pessoais:", ["A) Sem restrições.", "B) Dispensado o consentimento, garantida, sempre que possível, a anonimização.", "C) Apenas com consentimento.", "D) Apenas dados públicos.", "E) Apenas se pagarem ao titular."], 1, "Correto! Art. 7, IV e Art. 13.");
+        addQ("Em caso de emergência com risco de morte, o médico pode acessar o prontuário:", ["A) Apenas com consentimento da família.", "B) Com base na Proteção da Vida, dispensando consentimento.", "C) Apenas com ordem judicial.", "D) Apenas se o paciente estiver consciente.", "E) Apenas se for hospital público."], 1, "Correto! Art. 11, II, e (Proteção da vida).");
+        addQ("Se o consentimento for genérico (para fins indeterminados), ele é:", ["A) Válido.", "B) Anulável.", "C) Nulo.", "D) Eficaz.", "E) Recomendado."], 2, "Correto! Art. 8, § 4º.");
+
+        // 31-40: Rights & Requests
+        addQ("O direito à portabilidade de dados garante:", ["A) Transferência de dados a outro fornecedor de serviço.", "B) Direito de levar o computador da empresa.", "C) Direito de imprimir os dados.", "D) Acesso ao banco de dados SQL.", "E) Transferência de titularidade."], 0, "Correto! Art. 18, V.");
+        addQ("O acesso aos dados deve ser fornecido:", ["A) Apenas presencialmente.", "B) Por meio eletrônico, seguro e idôneo, ou sob forma impressa.", "C) Apenas via correios.", "D) Mediante pagamento de taxa.", "E) Apenas por advogado."], 1, "Correto! Art. 19.");
+        addQ("Se os dados estiverem incorretos, o titular pode exigir:", ["A) Indenização imediata.", "B) Correção de dados incompletos, inexatos ou desatualizados.", "C) Demissão do funcionário.", "D) Bloqueio de todo o sistema.", "E) Auditoria externa."], 1, "Correto! Art. 18, III.");
+        addQ("O titular pode solicitar a eliminação de dados tratados com consentimento?", ["A) Não, consentimento é irrevogável.", "B) Sim, a qualquer tempo, exceto se houver outra base legal para retenção.", "C) Apenas se pagar multa.", "D) Apenas se provar dano.", "E) Sim, e a empresa deve apagar inclusive os backups legais."], 1, "Correto! Art. 18, VI e Art. 16.");
+        addQ("O titular tem direito a saber com quem o controlador compartilhou seus dados?", ["A) Não, segredo comercial.", "B) Sim, informação das entidades públicas e privadas com as quais realizou uso compartilhado.", "C) Apenas se for órgão público.", "D) Apenas se houve vazamento.", "E) Apenas mediante ordem judicial."], 1, "Correto! Art. 18, VII.");
+        addQ("A revisão de decisões tomadas unicamente com base em tratamento automatizado:", ["A) É proibida.", "B) É um direito do titular (Art. 20).", "C) Só cabe para crédito.", "D) Depende de pagamento.", "E) Não se aplica a IA."], 1, "Correto! Art. 20.");
+        addQ("O titular pode peticionar contra o controlador perante:", ["A) A polícia apenas.", "B) A ANPD.", "C) O DPO apenas.", "D) O Operador.", "E) O INSS."], 1, "Correto! Art. 18, § 1º.");
+        addQ("O direito de oposição (Art. 18, § 2º) aplica-se quando:", ["A) O tratamento é feito com consentimento.", "B) O tratamento é feito sem consentimento e há descumprimento da LGPD.", "C) O titular simplesmente não gosta da empresa.", "D) O dado é público.", "E) O dado é anonimizado."], 1, "Correto! Oposição a tratamento que dispensa consentimento, em caso de descumprimento.");
+        addQ("A anonimização, bloqueio ou eliminação pode ser solicitada para:", ["A) Dados necessários.", "B) Dados desnecessários, excessivos ou tratados em desconformidade.", "C) Dados fiscais.", "D) Dados contratuais vigentes.", "E) Dados de segurança pública."], 1, "Correto! Art. 18, IV.");
+        addQ("O prazo para resposta completa à requisição do titular é de:", ["A) 24 horas.", "B) 48 horas.", "C) 15 dias, contado da data do requerimento.", "D) 30 dias.", "E) 60 dias."], 2, "Correto! Art. 19, II.");
+
+        // 41-50: Roles & Responsibilities
+        addQ("O Controlador é responsável por:", ["A) Apenas armazenar dados.", "B) Tomar as decisões sobre o tratamento.", "C) Seguir as ordens do Operador.", "D) Auditar a ANPD.", "E) Criar leis."], 1, "Correto! Art. 5, VI.");
+        addQ("O Operador deve realizar o tratamento segundo:", ["A) Sua própria vontade.", "B) As instruções fornecidas pelo Controlador.", "C) O manual do software.", "D) A intuição do mercado.", "E) O pedido do titular direto."], 1, "Correto! Art. 39.");
+        addQ("A identidade e as informações de contato do Encarregado (DPO) devem:", ["A) Ser mantidas em sigilo.", "B) Ser divulgadas publicamente, preferencialmente no sítio eletrônico.", "C) Ser informadas apenas à ANPD.", "D) Ser trocadas mensalmente.", "E) Ser pagas."], 1, "Correto! Art. 41, § 1º.");
+        addQ("O Operador responde solidariamente pelos danos causados quando:", ["A) Sempre.", "B) Descumprir as obrigações da legislação ou não seguir as instruções lícitas do controlador.", "C) O controlador falir.", "D) O titular processar.", "E) Nunca."], 1, "Correto! Art. 42, § 1º, I.");
+        addQ("Se o operador decidir finalidades por conta própria, ele:", ["A) É proativo.", "B) Equipara-se ao controlador quanto a essa operação.", "C) Comete crime penal.", "D) Ganha bônus.", "E) Torna-se DPO."], 1, "Correto! Art. 42, § 1º, I (equiparação).");
+        addQ("O DPO (Encarregado) pode ser terceirizado (DPO as a Service)?", ["A) Não, deve ser CLT.", "B) Sim, a lei permite que seja pessoa natural ou jurídica.", "C) Apenas se for advogado.", "D) Apenas se for de TI.", "E) Apenas em empresas estrangeiras."], 1, "Correto! A lei não restringe vínculo (Art. 41)."); 
+        addQ("O Encarregado deve ter liberdade para realizar suas funções? Isso implica evitar:", ["A) Férias.", "B) Conflito de interesses.", "C) Uso de computador.", "D) Comunicação com a ANPD.", "E) Treinamento."], 1, "Correto! Governança e Boas Práticas (Art. 50).");
+        addQ("O Operador é obrigado a seguir instruções do Controlador se:", ["A) Elas forem ilícitas.", "B) Elas forem lícitas.", "C) Elas forem caras.", "D) Elas forem verbais.", "E) Elas forem em inglês."], 1, "Correto! Art. 39."); 
+        addQ("A reparação de danos na LGPD abrange:", ["A) Apenas danos materiais.", "B) Apenas danos morais.", "C) Danos patrimoniais, morais, individuais ou coletivos.", "D) Apenas multas.", "E) Apenas danos ao software."], 2, "Correto! Art. 42.");
+        addQ("Em juízo, o juiz poderá inverter o ônus da prova a favor do titular quando:", ["A) O titular for rico.", "B) O controlador for pobre.", "C) Houver verossimilhança da alegação ou hipossuficiência do titular.", "D) Sempre.", "E) Nunca."], 2, "Correto! Art. 42, § 2º.");
+
+        // 51-60: Security & IT
+        addQ("As medidas de segurança, técnicas e administrativas devem ser capazes de proteger os dados pessoais de:", ["A) Acessos não autorizados e situações acidentais ou ilícitas.", "B) Apenas hackers externos.", "C) Apenas incêndios.", "D) Apenas vírus.", "E) Apenas erros do usuário."], 0, "Correto! Art. 46.");
+        addQ("A criptografia de dados em repouso e em trânsito é considerada uma medida de:", ["A) Segurança administrativa.", "B) Segurança técnica.", "C) Governança corporativa.", "D) Marketing.", "E) Publicidade."], 1, "Correto! Medida técnica (Art. 46).");
+        addQ("Privacy by Design significa:", ["A) Contratar um designer.", "B) Levar a privacidade em conta desde a fase de concepção do produto/serviço.", "C) Usar cores discretas.", "D) Fazer o site bonito.", "E) Esconder os dados."], 1, "Correto! Art. 46, § 2º.");
+        addQ("Privacy by Default significa:", ["A) O usuário deve configurar a privacidade.", "B) A configuração padrão deve ser a mais restritiva à privacidade.", "C) A configuração padrão deve ser pública.", "D) Não ter configuração.", "E) Usar senha padrão."], 1, "Correto! Princípio implícito e boa prática (Art. 46, § 2º).");
+        addQ("Ao ocorrer um incidente de segurança que possa acarretar risco ou dano relevante, o controlador deve comunicar:", ["A) A polícia.", "B) A imprensa.", "C) A ANPD e ao titular.", "D) O fornecedor de TI.", "E) O sindicato."], 2, "Correto! Art. 48.");
+        addQ("A comunicação de incidente deve conter, no mínimo:", ["A) O valor da multa.", "B) A descrição da natureza dos dados afetados.", "C) O nome do hacker.", "D) O código fonte.", "E) A senha do admin."], 1, "Correto! Art. 48, § 1º, I.");
+        addQ("O prazo para comunicação de incidente é:", ["A) 24 horas.", "B) 72 horas.", "C) Prazo razoável (definido pela ANPD).", "D) 30 dias.", "E) Imediato."], 2, "Correto! Art. 48, § 1º.");
+        addQ("A implementação de programa de governança em privacidade (Art. 50) deve:", ["A) Ser igual para todas as empresas.", "B) Ser adaptada à estrutura, escala e volume das operações.", "C) Custar caro.", "D) Ser aprovada pelo Congresso.", "E) Ser em inglês."], 1, "Correto! Art. 50, § 1º, I.");
+        addQ("Manter registro das operações de tratamento (inventário de dados) é obrigatório para:", ["A) Apenas o Controlador.", "B) Controlador e Operador.", "C) Apenas grandes empresas.", "D) Apenas governo.", "E) Apenas multinacionais."], 1, "Correto! Art. 37.");
+        addQ("A gestão de logs de acesso é fundamental para atender ao princípio da:", ["A) Finalidade.", "B) Segurança e Responsabilização.", "C) Adequação.", "D) Não discriminação.", "E) Qualidade."], 1, "Correto! Rastreabilidade e Segurança (Art. 6, VII e X).");
+
+        // 61-70: International Transfer
+        addQ("A transferência internacional de dados é permitida para países que:", ["A) Falem português.", "B) Proporcionem grau de proteção de dados adequado ao previsto na LGPD.", "C) Tenham embaixada no Brasil.", "D) Sejam membros da ONU.", "E) Paguem taxas."], 1, "Correto! Art. 33, I.");
+        addQ("Na ausência de decisão de adequação, a transferência internacional pode ocorrer via:", ["A) Cláusulas-padrão contratuais.", "B) E-mail simples.", "C) Acordo verbal.", "D) Confiança mútua.", "E) Blockchain."], 0, "Correto! Art. 33, II, b.");
+        addQ("Normas corporativas globais (Binding Corporate Rules) servem para:", ["A) Transferência entre empresas do mesmo grupo econômico.", "B) Transferência governamental.", "C) Venda de dados.", "D) Publicidade.", "E) Auditoria fiscal."], 0, "Correto! Art. 33, II, c.");
+        addQ("A cooperação jurídica internacional entre órgãos de inteligência pode justificar transferência?", ["A) Sim, conforme instrumentos de direito internacional.", "B) Não, nunca.", "C) Apenas se o titular autorizar.", "D) Apenas para países vizinhos.", "E) Apenas se houver guerra."], 0, "Correto! Art. 33, III.");
+        addQ("Para proteção da vida do titular em trânsito no exterior, a transferência:", ["A) É proibida.", "B) É permitida.", "C) Depende de contrato.", "D) Depende de pagamento.", "E) Depende de tradução juramentada."], 1, "Correto! Art. 33, IV."); 
+        addQ("Quem avalia o nível de proteção de um país estrangeiro?", ["A) O Itamaraty.", "B) A ANPD.", "C) O Controlador.", "D) O STF.", "E) A ONU."], 1, "Correto! Art. 34.");
+        addQ("Empresas podem usar selos e certificados para garantir transferência internacional?", ["A) Sim, se reconhecidos.", "B) Não.", "C) Talvez.", "D) Apenas selos digitais.", "E) Apenas certificados SSL."], 0, "Correto! Art. 33, II, d.");
+        addQ("O titular pode consentir com a transferência internacional?", ["A) Não.", "B) Sim, desde que seja consentimento específico e em destaque, com informação prévia sobre os riscos.", "C) Sim, consentimento genérico basta.", "D) Sim, tacitamente.", "E) Sim, verbalmente."], 1, "Correto! Art. 33, VIII.");
+        addQ("A execução de contrato internacional justifica a transferência?", ["A) Sim.", "B) Não.", "C) Apenas se o titular for estrangeiro.", "D) Apenas se for em dólar.", "E) Apenas se tiver fiador."], 0, "Correto! Art. 33, IX.");
+        addQ("A ANPD pode proibir uma transferência internacional?", ["A) Não.", "B) Sim, se não houver garantias suficientes.", "C) Apenas se o Presidente mandar.", "D) Apenas se for para paraíso fiscal.", "E) Apenas se a empresa não pagar impostos."], 1, "Correto! Art. 18 do Regulamento e Art. 33.");
+
+        // 71-80: Public Administration
+        addQ("O tratamento de dados pelo Poder Público deve ter por objetivo:", ["A) O lucro.", "B) O atendimento de sua finalidade pública, na persecução do interesse público.", "C) A vigilância em massa.", "D) A venda de estatísticas.", "E) A concorrência com o setor privado."], 1, "Correto! Art. 23.");
+        addQ("Os dados tratados pelo Poder Público devem ser mantidos em formato:", ["A) Proprietário.", "B) Interoperável e estruturado.", "C) Criptografado sem chave.", "D) Papel.", "E) Oculto."], 1, "Correto! Art. 25."); 
+        addQ("É vedado ao Poder Público transferir dados a entidades privadas, EXCETO:", ["A) Quando houver execução descentralizada de atividade pública que exija a transferência.", "B) Para marketing político.", "C) Para cobrança de dívidas privadas.", "D) Para enriquecimento ilícito.", "E) Para formação de cartel."], 0, "Correto! Art. 26, § 1º.");
+        addQ("A exceção de vedação de transferência (Poder Público -> Privado) também se aplica quando:", ["A) Os dados são acessíveis publicamente.", "B) Os dados são secretos.", "C) O titular proíbe.", "D) O controlador privado paga.", "E) Não há lei."], 0, "Correto! Art. 26, § 1º, II."); 
+        addQ("Serviços notariais e de registro (Cartórios) são equiparados a:", ["A) Pessoas jurídicas de direito privado.", "B) Pessoas jurídicas de direito público (Art. 23, § 4º).", "C) ONGs.", "D) Autarquias.", "E) Fundações."], 1, "Correto! Art. 23, § 4º.");
+        addQ("O Poder Público deve indicar Encarregado (DPO)?", ["A) Não.", "B) Sim, obrigatoriamente.", "C) Apenas o Executivo.", "D) Apenas o Judiciário.", "E) Apenas se tiver lucro."], 1, "Correto! Art. 23, III, c/c Art. 41.");
+        addQ("As sanções de multa simples e diária aplicam-se ao Poder Público?", ["A) Sim.", "B) Não.", "C) Apenas a multa simples.", "D) Apenas a multa diária.", "E) Sim, se tiver orçamento."], 1, "Correto! Art. 52, § 3º: O disposto nos incisos II, III... não se aplica a entidades públicas."); 
+        addQ("Ouvidorias públicas podem usar a LGPD para negar acesso à informação (LAI)?", ["A) Sim, sempre.", "B) Não, a LGPD deve ser interpretada em consonância com a LAI.", "C) Sim, a LGPD revogou a LAI.", "D) Depende do sigilo.", "E) Apenas para jornalistas."], 1, "Correto! Interpretação sistêmica (Art. 4, II, b)."); 
+        addQ("A autoridade nacional poderá solicitar ao Poder Público:", ["A) Dinheiro.", "B) Relatório de Impacto à Proteção de Dados Pessoais.", "C) Cargos comissionados.", "D) Prédios.", "E) Veículos."], 1, "Correto! Art. 31."); 
+        addQ("O uso compartilhado de dados no Poder Público deve ser objeto de:", ["A) Segredo.", "B) Publicidade (transparência).", "C) Venda.", "D) Leilão.", "E) Sorteio."], 1, "Correto! Art. 26, § 2º.");
+
+        // 81-90: Sanctions (Art 52)
+        addQ("A sanção de advertência inclui:", ["A) Pagamento em dinheiro.", "B) Indicação de prazo para adoção de medidas corretivas.", "C) Prisão do DPO.", "D) Fechamento da empresa.", "E) Confisco de bens."], 1, "Correto! Art. 52, I.");
+        addQ("O limite da multa simples é de:", ["A) 10% do faturamento.", "B) 2% do faturamento, limitada a R$ 50 milhões por infração.", "C) R$ 1 milhão fixo.", "D) 5% do lucro líquido.", "E) 1 salário mínimo."], 1, "Correto! Art. 52, II.");
+        addQ("A multa diária visa:", ["A) Arrecadar impostos.", "B) Assegurar o cumprimento de obrigação (coerção).", "C) Punir o passado.", "D) Premiar o titular.", "E) Custear a ANPD."], 1, "Correto! Art. 52, III."); 
+        addQ("A publicização da infração ocorre:", ["A) Antes da defesa.", "B) Após devidamente apurada e confirmada a ocorrência.", "C) No momento da denúncia.", "D) Apenas internamente.", "E) No Facebook da ANPD."], 1, "Correto! Art. 52, IV.");
+        addQ("O bloqueio dos dados refere-se a:", ["A) Apagar os dados.", "B) Suspender temporariamente a operação de tratamento.", "C) Criptografar os dados.", "D) Vender os dados.", "E) Transferir os dados."], 1, "Correto! Art. 52, V.");
+        addQ("A eliminação dos dados pessoais como sanção implica:", ["A) Backup obrigatório.", "B) Exclusão definitiva do banco de dados.", "C) Bloqueio temporário.", "D) Anonimização.", "E) Transferência."], 1, "Correto! Art. 52, VI.");
+        addQ("A suspensão do exercício da atividade de tratamento pode durar:", ["A) No máximo 6 meses, prorrogável.", "B) Para sempre.", "C) 1 dia.", "D) 10 anos.", "E) Até o pagamento da multa."], 0, "Correto! Art. 52, X (prazo máx 6 meses prorrogável).");
+        addQ("Antes de aplicar sanção, a ANPD deve garantir:", ["A) Pagamento antecipado.", "B) Processo administrativo com ampla defesa e contraditório.", "C) Prisão preventiva.", "D) Sigilo absoluto.", "E) Aprovação popular."], 1, "Correto! Art. 53."); 
+        addQ("A proibição parcial ou total do exercício de atividades é uma sanção:", ["A) Leve.", "B) Moderada.", "C) Severa (drástica), aplicada quando outras falharam.", "D) Automática.", "E) Inicial."], 2, "Correto! Art. 52, XII."); 
+        addQ("As multas arrecadadas destinam-se ao:", ["A) Bolso dos diretores.", "B) Fundo de Defesa de Direitos Difusos (FDD).", "C) Tesouro Nacional direto.", "D) SUS.", "E) Educação."], 1, "Correto! Art. 52, § 2º.");
+
+        // 91-100: Case Studies & Advanced Scenarios
+        addQ("Dados legados (coletados antes da LGPD) precisam se adequar?", ["A) Não, direito adquirido.", "B) Sim, o tratamento contínuo deve ter base legal e conformidade.", "C) Apenas se o titular pedir.", "D) Apenas se forem digitais.", "E) Apenas se forem vendidos."], 1, "Correto! Art. 63 (Adequação progressiva).");
+        addQ("Ao fim do período de retenção (ciclo de vida), o dado deve ser:", ["A) Guardado para sempre 'por via das dúvidas'.", "B) Eliminado, salvo hipóteses de conservação (Art. 16).", "C) Publicado.", "D) Vendido.", "E) Criptografado e esquecido."], 1, "Correto! Art. 15 e 16.");
+        addQ("Para tratar dados de crianças, o consentimento deve ser dado por:", ["A) Pela própria criança.", "B) Pelo menos um dos pais ou pelo responsável legal.", "C) Pelo diretor da escola.", "D) Pelo avô.", "E) Pelo juiz."], 1, "Correto! Art. 14, § 1º.");
+        addQ("Adolescentes podem consentir?", ["A) Não.", "B) A lei não é explícita sobre consentimento direto, mas deve-se visar o 'melhor interesse'. (Estatuto da Criança e Adolescente aplica-se subsidiariamente).", "C) Sim, igual adulto.", "D) Apenas a partir de 16 anos.", "E) Apenas com ordem judicial."], 1, "Correto! Art. 14 foca em crianças; adolescentes seguem regras gerais + melhor interesse."); 
+        addQ("O uso de biometria para controle de ponto (ponto eletrônico) baseia-se em:", ["A) Consentimento apenas.", "B) Execução de contrato ou cumprimento de obrigação legal.", "C) Legítimo interesse.", "D) Proteção da vida.", "E) Tutela da saúde."], 1, "Correto! Obrigação legal (CLT/Portaria 671)."); 
+        addQ("Câmeras de segurança em lojas baseiam-se geralmente em:", ["A) Consentimento.", "B) Legítimo interesse (segurança patrimonial) ou proteção da vida.", "C) Obrigação legal.", "D) Tutela da saúde.", "E) Políticas públicas."], 1, "Correto! Art. 7, IX ou Art. 11, II, g."); 
+        addQ("Cookies estritamente necessários para o funcionamento do site:", ["A) Precisam de consentimento.", "B) Dispensam consentimento (Legítimo interesse/Execução contrato).", "C) São proibidos.", "D) Devem ser pagos.", "E) São dados sensíveis."], 1, "Correto! Não exigem consentimento prévio (Guia ANPD)."); 
+        addQ("Um provedor de nuvem (AWS/Azure) que apenas hospeda dados é tipicamente:", ["A) Controlador.", "B) Operador.", "C) Encarregado.", "D) Titular.", "E) ANPD."], 1, "Correto! Atua em nome do controlador."); 
+        addQ("Se houver conflito entre LGPD e Lei de Acesso à Informação (LAI):", ["A) LGPD prevalece.", "B) LAI prevalece.", "C) Deve haver harmonização (interesse público vs privacidade).", "D) O STF decide.", "E) Nenhuma lei vale."], 2, "Correto! Princípio da harmonização."); 
+        addQ("A LGPD está em vigor desde:", ["A) 2010.", "B) Setembro de 2020 (sanções em 2021).", "C) 2025.", "D) 2018.", "E) 2000."], 1, "Correto! Vigência escalonada, plena desde 2021.");
+
+        // --- Logic for Simulado ---
+        let currentQIndex = 0;
+        let scoreCorrect = 0;
+        let scoreWrong = 0;
+
+        function renderQuestion() {
+            const q = simuladoData[currentQIndex];
+            document.getElementById('q-current').textContent = currentQIndex + 1;
+            document.getElementById('q-text').textContent = q.q;
+            
+            const optionsContainer = document.getElementById('q-options');
+            optionsContainer.innerHTML = ''; 
+
+            // Reset UI
+            document.getElementById('q-feedback').className = 'hidden p-4 rounded-lg border mb-6';
+            document.getElementById('btn-next-q').disabled = true;
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full p-4 rounded-lg border border-slate-300 bg-white text-slate-700 font-medium shadow-sm relative";
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            const q = simuladoData[currentQIndex];
+            const feedbackEl = document.getElementById('q-feedback');
+            const titleEl = document.getElementById('feedback-title');
+            const textEl = document.getElementById('feedback-text');
+            const allBtns = document.querySelectorAll('.option-btn');
+
+            allBtns.forEach(b => b.disabled = true);
+            document.getElementById('btn-next-q').disabled = false;
+
+            if (selectedIndex === q.correct) {
+                btnElement.classList.add('option-correct');
+                feedbackEl.className = 'block p-4 rounded-lg border mb-6 bg-green-50 border-green-200 text-green-800 animate-fade-in';
+                titleEl.textContent = "✅ Resposta Correta!";
+                scoreCorrect++;
+            } else {
+                btnElement.classList.add('option-wrong');
+                allBtns[q.correct].classList.add('option-correct');
+                feedbackEl.className = 'block p-4 rounded-lg border mb-6 bg-red-50 border-red-200 text-red-800 animate-fade-in';
+                titleEl.textContent = "❌ Resposta Incorreta";
+                scoreWrong++;
+            }
+            textEl.textContent = q.feedback;
+
+            // Update Scoreboard
+            document.getElementById('score-correct').textContent = scoreCorrect;
+            document.getElementById('score-wrong').textContent = scoreWrong;
+            const total = scoreCorrect + scoreWrong;
+            const percent = total === 0 ? 0 : Math.round((scoreCorrect / total) * 100);
+            document.getElementById('score-percent').textContent = `${percent}%`;
+        }
+
+        function nextQuestion() {
+            if (currentQIndex < simuladoData.length - 1) {
+                currentQIndex++;
+                renderQuestion();
+            } else {
+                alert(`Simulado Finalizado! Você acertou ${scoreCorrect} de 100.`);
+                currentQIndex = 0; scoreCorrect = 0; scoreWrong = 0;
+                renderQuestion(); 
+            }
+        }
+
+        // Initialize Simulado
+        renderQuestion();
+
+        // --- Logic for Flashcards ---
+        let currentCardIndex = 0;
+        let isCardFlipped = false;
+        let cardList = [...flashcardsData]; 
+        const questionEl = document.getElementById('card-question');
+        const answerEl = document.getElementById('card-answer');
+        const counterEl = document.getElementById('card-counter');
+        const cardInnerEl = document.getElementById('flashcard-inner');
+
+        function updateCardDisplay() {
+            if (isCardFlipped) {
+                cardInnerEl.classList.remove('rotate-y-180');
+                isCardFlipped = false;
+                setTimeout(() => { setCardContent(); }, 300);
+            } else {
+                setCardContent();
+            }
+        }
+        function setCardContent() {
+            questionEl.textContent = cardList[currentCardIndex].q;
+            answerEl.textContent = cardList[currentCardIndex].a;
+            counterEl.textContent = currentCardIndex + 1;
+        }
+        function flipCard() {
+            isCardFlipped = !isCardFlipped;
+            if (isCardFlipped) cardInnerEl.classList.add('rotate-y-180');
+            else cardInnerEl.classList.remove('rotate-y-180');
+        }
+        function nextCard() {
+            if (currentCardIndex < cardList.length - 1) {
+                currentCardIndex++;
+                updateCardDisplay();
+            }
+        }
+        function prevCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                updateCardDisplay();
+            }
+        }
+        function shuffleCards() {
+            for (let i = cardList.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cardList[i], cardList[j]] = [cardList[j], cardList[i]];
+            }
+            currentCardIndex = 0;
+            updateCardDisplay();
+        }
+        setCardContent();
+
+        // --- Mobile Menu Logic ---
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) { mobileMenu.classList.remove('menu-hidden'); mobileMenu.classList.add('menu-visible'); } 
+            else { mobileMenu.classList.remove('menu-visible'); mobileMenu.classList.add('menu-hidden'); }
+        }
+        menuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => { link.addEventListener('click', () => { if(isMenuOpen) toggleMenu(); }); });
+
+        // --- Concept Cards Logic ---
+        function highlightConcept(type) {
+            const detailBox = document.getElementById('concept-detail');
+            const title = document.getElementById('concept-title');
+            const text = document.getElementById('concept-text');
+            detailBox.classList.remove('hidden');
+            if (type === 'personal') {
+                title.textContent = "Dado Pessoal (O Básico)";
+                text.innerHTML = "O conceito é expansionista. Se você cruzar um dado (ex: geolocalização) com outro e conseguir identificar 'João da Silva', aquele dado técnico virou dado pessoal.";
+                detailBox.className = "mt-6 bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500 animate-fade-in";
+            } else if (type === 'sensitive') {
+                title.textContent = "Dado Sensível (Proteção Extra)";
+                text.innerHTML = "O tratamento é mais restrito (Art. 11). A base de 'Legítimo Interesse' NÃO se aplica a dados sensíveis.";
+                detailBox.className = "mt-6 bg-red-50 p-6 rounded-lg border-l-4 border-red-500 animate-fade-in";
+            } else if (type === 'anon') {
+                title.textContent = "Dado Anonimizado";
+                text.innerHTML = "Se o dado for realmente anonimizado (processo irreversível), a LGPD NÃO se aplica a ele.";
+                detailBox.className = "mt-6 bg-emerald-50 p-6 rounded-lg border-l-4 border-emerald-500 animate-fade-in";
+            }
+        }
+
+        // --- Charts Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctxBases = document.getElementById('legalBasesChart').getContext('2d');
+            new Chart(ctxBases, {
+                type: 'doughnut',
+                data: {
+                    labels: legalBasesData.map(d => d.label),
+                    datasets: [{
+                        data: legalBasesData.map(d => d.value),
+                        backgroundColor: legalBasesData.map(d => d.color),
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    onClick: (e, activeEls) => {
+                        if (activeEls.length > 0) {
+                            const idx = activeEls[0].index;
+                            const d = legalBasesData[idx];
+                            document.getElementById('base-title').textContent = d.label;
+                            document.getElementById('base-desc').textContent = d.desc;
+                            document.getElementById('base-title').style.color = d.color;
+                            document.getElementById('base-tag').textContent = `Art. 7, Inciso ${idx + 1}`;
+                        }
+                    }
+                }
+            });
+
+            const ctxSanctions = document.getElementById('sanctionsChart').getContext('2d');
+            new Chart(ctxSanctions, {
+                type: 'bar',
+                data: {
+                    labels: ['Advertência', 'Multa Simples', 'Multa Diária', 'Bloqueio Dados', 'Eliminação Dados'],
+                    datasets: [{
+                        label: 'Impacto',
+                        data: [2, 8, 7, 9, 10],
+                        backgroundColor: ['#fcd34d', '#f59e0b', '#ef4444', '#7f1d1d', '#000000'],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Glossary Render
+            const glossaryGrid = document.getElementById('glossaryGrid');
+            const searchInput = document.getElementById('searchInput');
+            function renderGlossary(filter = "") {
+                glossaryGrid.innerHTML = "";
+                glossaryTerms.filter(item => 
+                    item.term.toLowerCase().includes(filter.toLowerCase()) || 
+                    item.def.toLowerCase().includes(filter.toLowerCase())
+                ).forEach(item => {
+                    const el = document.createElement('div');
+                    el.className = "bg-white p-6 rounded shadow-sm border border-brand-100 hover:border-brand-300 transition";
+                    el.innerHTML = `<h4 class="font-bold text-brand-800 text-lg mb-2">${item.term}</h4><p class="text-sm text-slate-700 leading-relaxed text-justify border-l-2 border-brand-200 pl-4">${item.def}</p>`;
+                    glossaryGrid.appendChild(el);
+                });
+            }
+            searchInput.addEventListener('input', (e) => renderGlossary(e.target.value));
+            renderGlossary();
+        });
+    </script>
+</body>
+</html>
